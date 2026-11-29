@@ -67,17 +67,39 @@ LawFeed автоматизирует конвейер «источник → г�
 lawfeed/
 ├── README.md                                    # этот файл
 ├── 2026-11-29-yurfeed-project-description.md    # полное описание проекта
-├── skills/lawfeed/SKILL.md                      # скилл генерации для Claude Code
-├── src/                        # (план MVP) код конвейера: Python 3.11+
-│   ├── sources.py              #    RSS / парсинг источников
-│   ├── classifier.py           #    отраслевой фильтр (7 треков)
-│   ├── generator.py            #    генерация текстов через LLM API
-│   └── schema.py               #    модели и валидация JSON (pydantic)
-├── prompts/styles.md           # (план MVP) системный промпт стиля
-├── posts/                      # сгенерированные пакеты публикаций
-├── sources.yaml                # (план MVP) список доверенных источников
-├── config.yaml                 # (план MVP) настройки конвейера
+├── LICENSE, .gitignore, .gitattributes
+├── src/                        # код конвейера (Python 3.11+)
+│   ├── schema.py               # модели и валидация JSON (pydantic)
+│   ├── classifier.py           # отраслевой классификатор: 7 треков
+│   ├── generator.py            # генерация пакета через Claude API
+│   ├── sources.py              # загрузка источника (файл/ссылка/текст)
+│   └── cli.py                  # CLI: process, validate, export
+├── prompts/styles.md           # системный промпт стиля генерации
+├── posts/                      # сгенерированные пакеты (в .gitignore;
+│                               # пример добавлен принудительно)
+├── skills/lawfeed/SKILL.md     # скилл генерации для Claude Code
+├── config.yaml                 # настройки (модель, каталог результата)
+├── sources.yaml                # доверенные источники (опрос — после MVP)
+├── requirements.txt
 └── docs/                       # документация и заметки
+```
+
+## Быстрый старт
+
+```bash
+pip install -r requirements.txt
+export ANTHROPIC_API_KEY=sk-...          # Windows: set ANTHROPIC_API_KEY=...
+
+# 1. Готовый пример пакета (валидация без LLM)
+python -m src.cli validate posts/2026-11-28-example-ksrf-alimony-social-content.json
+
+# 2. Экспорт текста площадки из примера
+python -m src.cli export posts/2026-11-28-example-ksrf-alimony-social-content.json --platform telegram
+
+# 3. Генерация нового пакета из источника
+python -m src.cli process --file news.txt
+python -m src.cli process --url https://example.com/news
+python -m src.cli process --text "Верховный суд разъяснил..." --title "Заголовок"
 ```
 
 ## Скилл для Claude Code
@@ -92,11 +114,12 @@ lawfeed/
 ## Дорожная карта
 
 ### MVP
-- [ ] CLI: приём источника (текст/ссылка) вручную;
-- [ ] отраслевой классификатор (7 треков, отсев неюридического);
-- [ ] генерация постов для 5 площадок в единый JSON по схеме;
-- [ ] валидация JSON (длины по ТЗ площадок, проверка `[уточнить]`);
-- [ ] экспорт текста каждой площадки из CLI.
+- [x] CLI: приём источника (текст/ссылка) вручную;
+- [x] отраслевой классификатор (7 треков, отсев неюридического);
+- [x] генерация постов для 5 площадок в единый JSON по схеме;
+- [x] валидация JSON (схема pydantic + длины по ТЗ площадок; `[уточнить]`
+  контролируется промптом и ревью);
+- [x] экспорт текста каждой площадки из CLI.
 
 ### После MVP
 - [ ] автоматический опрос RSS-лент доверенных источников по расписанию;
@@ -128,4 +151,4 @@ lawfeed/
 
 ## Лицензия
 
-Публикуется как open source (планируется MIT — TBD при первом релизе).
+MIT — см. [LICENSE](LICENSE).

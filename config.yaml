@@ -1,0 +1,12 @@
+# ЮрФид (LawFeed) — настройки конвейера.
+# Ключи API задаются через переменные окружения: ANTHROPIC_API_KEY.
+
+generator:
+  model: claude-sonnet-5-5
+  max_tokens: 8000
+
+output:
+  dir: posts
+
+schema:
+  version: social-content/v1

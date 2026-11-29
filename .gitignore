@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+
+# Секреты (ключи API — только через переменные окружения)
+.env
+.env.*
+
+# Кэши инструментов
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Сгенерированные пакеты публикаций (в репозиторий включается только пример)
+posts/
+
+# ОС
+.DS_Store
+Thumbs.db
